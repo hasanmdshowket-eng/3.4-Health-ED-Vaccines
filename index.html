@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Unit 1: Immunization Across the Lifespan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Phosphor Icons for Visuals -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // Enforcing Times New Roman for the academic aesthetic
+                        serif: ['"Times New Roman"', 'Times', 'serif'],
+                    },
+                    colors: {
+                        academic: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            500: '#3b82f6',
+                            700: '#1e3a8a', // Deep navy
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        paper: '#FDFBF7', // Soft textbook paper color
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            font-family: 'Times New Roman', Times, serif;
+            color: #1e293b;
+        }
+
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+
+        /* Custom Scrollbar for academic look */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #FDFBF7; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 1s ease-in-out; }
+        .slide-up { animation: slideUp 0.8s ease-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Elegant Table Styling */
+        .academic-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .academic-table th {
+            background-color: #1e3a8a;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid #0f172a;
+        }
+        .academic-table td {
+            padding: 1rem;
+            background-color: white;
+            border-bottom: 1px solid #e2e8f0;
+            transition: background-color 0.2s ease;
+        }
+        .academic-table tr:hover td {
+            background-color: #f8fafc;
+        }
+        .academic-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Abstract Background Shapes */
+        .shape-blob {
+            position: absolute;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="antialiased relative overflow-x-hidden text-lg">
+
+    <!-- Background Abstract Shapes (Immunity/Cell visual metaphor) -->
+    <div class="shape-blob bg-blue-300 w-96 h-96 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="shape-blob bg-teal-200 w-96 h-96 rounded-full top-1/4 right-0 translate-x-1/3"></div>
+    <div class="shape-blob bg-indigo-200 w-96 h-96 rounded-full bottom-0 left-1/4 translate-y-1/2"></div>
+
+    <!-- Header Section -->
+    <header class="w-full max-w-6xl mx-auto pt-16 pb-12 px-6 fade-in text-center">
+        <div class="inline-flex items-center justify-center space-x-3 bg-academic-100 text-academic-700 px-4 py-1.5 rounded-full mb-6 border border-blue-200 shadow-sm">
+            <i class="ph-fill ph-student text-xl"></i>
+            <span class="font-bold tracking-wide text-sm uppercase">Grade 9 Health • Unit 1: Ages & Development</span>
+        </div>
+        <h1 class="text-5xl md:text-6xl font-extrabold text-academic-900 mb-4 leading-tight">
+            Immunization Across the Lifespan
+        </h1>
+        <h2 class="text-2xl text-academic-700 font-medium italic mb-8">
+            วัคซีนสำหรับทุกช่วงวัย: จากแรกเกิดสู่วัยชรา
+        </h2>
+        <p class="max-w-3xl mx-auto text-xl text-gray-700 leading-relaxed">
+            A comprehensive guide to the vaccines recommended throughout a person's life to build immunity, protect communities, and ensure healthy development.
+        </p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 pb-24 space-y-20">
+
+        <!-- Core Abbreviations Section -->
+        <section class="slide-up" style="animation-delay: 0.2s;">
+            <div class="flex items-center space-x-4 mb-8 border-b-2 border-academic-700 pb-2">
+                <i class="ph ph-book-open-text text-4xl text-academic-700"></i>
+                <h3 class="text-3xl font-bold text-academic-900">Key Abbreviations (คำศัพท์สำคัญ)</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-blue-500 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-2xl font-bold text-academic-900">BCG</h4>
+                        <i class="ph-fill ph-shield-check text-2xl text-blue-500"></i>
+                    </div>
+                    <p class="text-lg font-semibold text-gray-800">Bacillus Calmette–Guérin</p>
+                    <p class="text-gray-600 mt-2 text-base italic">Protects against Tuberculosis (TB).</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-teal-500 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-2xl font-bold text-academic-900">HBV</h4>
+                        <i class="ph-fill ph-shield-check text-2xl text-teal-500"></i>
+                    </div>
+                    <p class="text-lg font-semibold text-gray-800">Hepatitis B Vaccine</p>
+                    <p class="text-gray-600 mt-2 text-base italic">Protects the liver from Hepatitis B virus.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-orange-500 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-2xl font-bold text-academic-900">DPT</h4>
+                        <i class="ph-fill ph-shield-check text-2xl text-orange-500"></i>
+                    </div>
+                    <p class="text-lg font-semibold text-gray-800">Diphtheria, Pertussis, Tetanus</p>
+                    <p class="text-gray-600 mt-2 text-base italic">Often given as DTaP (acellular version).</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-indigo-500 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-2xl font-bold text-academic-900">OPV</h4>
+                        <i class="ph-fill ph-shield-check text-2xl text-indigo-500"></i>
+                    </div>
+                    <p class="text-lg font-semibold text-gray-800">Oral Polio Vaccine</p>
+                    <p class="text-gray-600 mt-2 text-base italic">Prevents Polio (infantile paralysis).</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-pink-500 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-2xl font-bold text-academic-900">MMR</h4>
+                        <i class="ph-fill ph-shield-check text-2xl text-pink-500"></i>
+                    </div>
+                    <p class="text-lg font-semibold text-gray-800">Measles, Mumps, Rubella</p>
+                    <p class="text-gray-600 mt-2 text-base italic">Protects against 3 highly contagious diseases.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-purple-500 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-2xl font-bold text-academic-900">JE</h4>
+                        <i class="ph-fill ph-shield-check text-2xl text-purple-500"></i>
+                    </div>
+                    <p class="text-lg font-semibold text-gray-800">Japanese Encephalitis</p>
+                    <p class="text-gray-600 mt-2 text-base italic">Protects against mosquito-borne brain infection.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Graph Section: Visualizing Vaccine Density -->
+        <section class="slide-up" style="animation-delay: 0.4s;">
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+                <div class="flex items-center space-x-4 mb-6">
+                    <i class="ph ph-chart-bar text-4xl text-academic-700"></i>
+                    <div>
+                        <h3 class="text-2xl font-bold text-academic-900">Vaccine Density by Life Stage</h3>
+                        <p class="text-gray-500 italic text-base">ปริมาณชนิดวัคซีนที่แนะนำในแต่ละช่วงวัย</p>
+                    </div>
+                </div>
+                <div class="w-full h-80 relative">
+                    <canvas id="vaccineChart"></canvas>
+                </div>
+                <p class="text-center text-sm text-gray-500 mt-4 italic">
+                    Note: Shows approximate number of distinct vaccine types recommended globally. Early childhood is the most critical period for building primary immunity.
+                </p>
+            </div>
+        </section>
+
+        <!-- Detailed Tables by Life Stage -->
+        <section class="slide-up" style="animation-delay: 0.6s;">
+            <div class="flex items-center space-x-4 mb-8 border-b-2 border-academic-700 pb-2">
+                <i class="ph ph-calendar-heart text-4xl text-academic-700"></i>
+                <h3 class="text-3xl font-bold text-academic-900">Lifespan Immunization Schedule (ตารางวัคซีนตามช่วงวัย)</h3>
+            </div>
+
+            <div class="space-y-12">
+                
+                <!-- Stage 1: Newborn -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xl">1</div>
+                        <h4 class="text-2xl font-bold text-academic-700">At Birth / Newborn Period <span class="text-gray-500 text-xl font-normal italic">(แรกเกิด)</span></h4>
+                    </div>
+                    <table class="academic-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/4">Abbreviation</th>
+                                <th class="w-2/4">Full Name</th>
+                                <th class="w-1/4">Timing / Note</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-bold">BCG</td>
+                                <td>Bacillus Calmette–Guérin</td>
+                                <td class="text-gray-600">At birth</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold">HBV</td>
+                                <td>Hepatitis B Vaccine</td>
+                                <td class="text-gray-600">Birth dose</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold">OPV</td>
+                                <td>Oral Polio Vaccine</td>
+                                <td class="text-gray-600">Birth dose (where used)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Stage 2: Infancy & Early Childhood -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold text-xl">2</div>
+                        <h4 class="text-2xl font-bold text-academic-700">Infancy and Early Childhood <span class="text-gray-500 text-xl font-normal italic">(วัยทารกและเด็กเล็ก)</span></h4>
+                    </div>
+                    <table class="academic-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/4">Abbreviation</th>
+                                <th class="w-2/4">Full Name</th>
+                                <th class="w-1/4">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-bold">DPT / DTaP</td><td>Diphtheria, Pertussis, Tetanus</td><td class="text-gray-600">Whole-cell or acellular</td></tr>
+                            <tr><td class="font-bold">Hib</td><td>Haemophilus influenzae type b</td><td class="text-gray-600">Prevents meningitis</td></tr>
+                            <tr><td class="font-bold">IPV</td><td>Inactivated Polio Vaccine</td><td class="text-gray-600">Replaces/follows OPV</td></tr>
+                            <tr><td class="font-bold">PCV</td><td>Pneumococcal Conjugate Vaccine</td><td class="text-gray-600">Prevents pneumonia</td></tr>
+                            <tr><td class="font-bold">RV</td><td>Rotavirus Vaccine</td><td class="text-gray-600">Prevents severe diarrhea</td></tr>
+                            <tr><td class="font-bold">MMR</td><td>Measles, Mumps, Rubella</td><td class="text-gray-600">Key viral protection</td></tr>
+                            <tr><td class="font-bold">Varicella</td><td>Varicella (Chickenpox) Vaccine</td><td class="text-gray-600">1st Dose</td></tr>
+                            <tr><td class="font-bold">HepA</td><td>Hepatitis A Vaccine</td><td class="text-gray-600">Given in early childhood</td></tr>
+                            <tr><td class="font-bold">JE</td><td>Japanese Encephalitis Vaccine</td><td class="text-gray-600">In endemic regions (like Thailand)</td></tr>
+                            <tr><td class="font-bold">Influenza</td><td>Seasonal Influenza Vaccine</td><td class="text-gray-600">Annual from 6 months</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Stage 3: Adolescence -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-xl">3</div>
+                        <h4 class="text-2xl font-bold text-academic-700">Adolescence (Grade 9 Focus) <span class="text-gray-500 text-xl font-normal italic">(วัยรุ่น)</span></h4>
+                    </div>
+                    <table class="academic-table border-2 border-orange-200">
+                        <thead style="background-color: #ea580c;">
+                            <tr>
+                                <th class="w-1/4">Abbreviation</th>
+                                <th class="w-2/4">Full Name</th>
+                                <th class="w-1/4">Purpose / Note</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-bold">Tdap / Td</td><td>Tetanus, diphtheria, acellular pertussis</td><td class="text-gray-600">Crucial booster dose</td></tr>
+                            <tr class="bg-orange-50"><td class="font-bold text-orange-700">HPV</td><td class="font-bold">Human Papillomavirus Vaccine</td><td class="text-orange-700 font-semibold">Prevents cervical & other cancers</td></tr>
+                            <tr><td class="font-bold">MenACWY</td><td>Meningococcal Conjugate booster</td><td class="text-gray-600">Prevents meningitis</td></tr>
+                            <tr><td class="font-bold">HepA / HepB</td><td>Hepatitis A & B</td><td class="text-gray-600">Catch-up if missed</td></tr>
+                            <tr><td class="font-bold">COVID-19</td><td>Coronavirus Disease 2019 Vaccine</td><td class="text-gray-600">As recommended</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Stage 4: Adulthood -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-xl">4</div>
+                        <h4 class="text-2xl font-bold text-academic-700">Adulthood <span class="text-gray-500 text-xl font-normal italic">(วัยผู้ใหญ่)</span></h4>
+                    </div>
+                    <table class="academic-table">
+                        <thead>
+                            <tr><th class="w-1/4">Abbreviation</th><th class="w-2/4">Full Name</th><th class="w-1/4">Frequency</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-bold">Tdap / Td</td><td>Tetanus, diphtheria, pertussis</td><td class="text-gray-600">Booster every 10 years</td></tr>
+                            <tr><td class="font-bold">Influenza</td><td>Annual flu shot</td><td class="text-gray-600">Yearly</td></tr>
+                            <tr><td class="font-bold">MMR / Varicella</td><td>Measles, Mumps, Rubella / Chickenpox</td><td class="text-gray-600">Catch-up if not immune</td></tr>
+                            <tr><td class="font-bold">Pneumococcal</td><td>PPSV23 / PCV</td><td class="text-gray-600">For at-risk adults</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Stage 5: Older Age -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xl">5</div>
+                        <h4 class="text-2xl font-bold text-academic-700">Older Age (≥50–65 years) <span class="text-gray-500 text-xl font-normal italic">(วัยผู้สูงอายุ)</span></h4>
+                    </div>
+                    <table class="academic-table">
+                        <thead>
+                            <tr><th class="w-1/4">Abbreviation</th><th class="w-2/4">Full Name</th><th class="w-1/4">Importance for Seniors</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-bold">Influenza</td><td>High-dose / adjuvanted Flu Vaccine</td><td class="text-gray-600">Annual protection</td></tr>
+                            <tr><td class="font-bold">Pneumococcal</td><td>PPSV23 and/or PCV20/PCV21</td><td class="text-gray-600">Protects aging lungs</td></tr>
+                            <tr><td class="font-bold">Shingles / HZ</td><td>Herpes Zoster Vaccine (RZV)</td><td class="text-gray-600">Prevents painful shingles rash</td></tr>
+                            <tr><td class="font-bold">RSV</td><td>Respiratory Syncytial Virus Vaccine</td><td class="text-gray-600">Protects against severe respiratory illness</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-academic-900 text-academic-100 py-12 border-t-8 border-academic-500">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+            <div class="mb-4 md:mb-0">
+                <h4 class="text-2xl font-bold font-serif">Health Education Department</h4>
+                <p class="text-academic-500 text-sm mt-1">Based on WHO & CDC Global Immunization Guidelines.</p>
+            </div>
+            <div class="text-center md:text-right">
+                <p class="text-lg italic">"Protection today, health for a lifetime."</p>
+                <p class="text-sm text-gray-400 mt-2">Prepared for Grade 9 Bilingual Program</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chart.js Initialization -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('vaccineChart').getContext('2d');
+            
+            // Configuring the visual representation of vaccine density
+            const vaccineChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Newborn (แรกเกิด)', 'Early Childhood (เด็กเล็ก)', 'Adolescence (วัยรุ่น)', 'Adulthood (ผู้ใหญ่)', 'Older Age (ผู้สูงอายุ)'],
+                    datasets: [{
+                        label: 'Number of Routine Vaccines Types Recommended',
+                        data: [3, 11, 7, 5, 6], // Approximate distinct types from the list
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.7)',  // Blue
+                            'rgba(16, 185, 129, 0.7)',  // Green
+                            'rgba(249, 115, 22, 0.8)',  // Orange (Highlighted for Gr9)
+                            'rgba(20, 184, 166, 0.7)',  // Teal
+                            'rgba(168, 85, 247, 0.7)'   // Purple
+                        ],
+                        borderColor: [
+                            'rgb(37, 99, 235)',
+                            'rgb(5, 150, 105)',
+                            'rgb(234, 88, 12)',
+                            'rgb(13, 148, 136)',
+                            'rgb(147, 51, 234)'
+                        ],
+                        borderWidth: 2,
+                        borderRadius: 8,
+                        hoverBackgroundColor: [
+                            'rgba(59, 130, 246, 0.9)',
+                            'rgba(16, 185, 129, 0.9)',
+                            'rgba(249, 115, 22, 1)',
+                            'rgba(20, 184, 166, 0.9)',
+                            'rgba(168, 85, 247, 0.9)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false // Hide legend to keep it clean
+                        },
+                        tooltip: {
+                            titleFont: { family: "'Times New Roman', serif", size: 16 },
+                            bodyFont: { family: "'Times New Roman', serif", size: 14 },
+                            padding: 12,
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                            ticks: {
+                                font: { family: "'Times New Roman', serif", size: 14 },
+                                stepSize: 2
+                            },
+                            title: {
+                                display: true,
+                                text: 'Types of Vaccines',
+                                font: { family: "'Times New Roman', serif", size: 16, style: 'italic' }
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                font: { family: "'Times New Roman', serif", size: 14, weight: 'bold' }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
